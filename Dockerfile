@@ -30,6 +30,12 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         python3 python3-pip python3-venv \
         curl vim nano && \
+    dpkg --compare-versions \
+        "$(dpkg-query -W -f='${Version}' passwd)" ge \
+        '1:4.13+dfsg1-4ubuntu3.4' && \
+    dpkg --compare-versions \
+        "$(dpkg-query -W -f='${Version}' login)" ge \
+        '1:4.13+dfsg1-4ubuntu3.4' && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 
